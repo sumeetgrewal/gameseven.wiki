@@ -4,7 +4,8 @@
 
 | Resource | GET | POST | PUT | DELETE |
 | --- | --- | --- | --- | --- |
-| `/game/player` | N/A | add player to game {username, password} | update player {status, board} | N/A |
+| `/game` | subscribe to SSE |   |   |   |
+| `/game/player` |   | add player to game {username, password} | update player {status, board} | exit game |
 
 ## Event Listeners
 
