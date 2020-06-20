@@ -4,7 +4,7 @@
 
 | Resource | GET | POST | PUT | DELETE |
 | --- | --- | --- | --- | --- |
-| `/game` |   |   |   |   |
+| `/game` | subscribe to game SSE |   |   |   |
 | `/game/player` |   | add player to game {username, password} | update player {status, board} | exit game |
 | `/game/setup` | subscribe to game setup SSE |   |   |   |
 
