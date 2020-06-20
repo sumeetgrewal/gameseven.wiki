@@ -4,18 +4,22 @@
 
 | Resource | GET | POST | PUT | DELETE |
 | --- | --- | --- | --- | --- |
-| `/game` | subscribe to SSE |   |   |   |
+| `/game` |   |   |   |   |
 | `/game/player` |   | add player to game {username, password} | update player {status, board} | exit game |
+| `/game/setup` | subscribe to game setup SSE |   |   |   |
 
 ## Event Listeners
 
-### Starting a game
+### Setting up a game
 
-*   Listen when players join the lobby or when players are ready
-*   Listen when server starts the game
+**/game/setup**
 
-### Choosing boards
-
-*   Listen for when it's your turn to choose a board
-*   Listen for boards other players have chosen
-*   Listen for the card reveal
+*   `joined` listener (when client subscribes to SSE)
+    *   receives player data on players already in the game lobby
+*   `playerupdate` listener
+    *   receives player data when 1) a new players joins the game lobby or 2) a player "is ready"
+*   `gameupdate` listener
+    *   receives game metadata
+        *   gameStatus (one of: "lobby" or "boardSelection")
+        *   playerOrder (order of players for choosing boards)
+        *   turnToChoose (player whose turn it is to choose a board)
