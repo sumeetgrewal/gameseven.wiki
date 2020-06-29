@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | `/game` | subscribe to game SSE |   |   |   |
 | `/game/setup` | subscribe to game setup SSE | add player to game {username, password} | update player {status, board} | exit game |
+| `/game/assets` | get boards and cards in play |   |   |   |
 
 ## Event Listeners
 
