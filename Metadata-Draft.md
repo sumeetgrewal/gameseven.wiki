@@ -1,4 +1,4 @@
-``` SQL
+```
 -- Database Setup
 CARDS {
     CARD_ID: number, // partition key
