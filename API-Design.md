@@ -15,23 +15,27 @@
 
 **/game/connect**
 
-formerly **/game/setup**
-
-
 * `joined` listener - when client subscribes to SSE
     *   receives confirmation of connection 
 
-*   `playerupdate` listener
+* `keepalive` listener
+    *   maintains SSE connection by pinging every 50 second
+
+
+**/game/setup**
+
+*   `playerUpdate` listener
     *   receives player data when 1) a new players joins the game lobby or 2) a player "is ready"
 
 *   `setupUpdate` listener
+    *   receives gamestatus and setupData: 
+        *   playerOrder
+        *   turnToChoose
+        *   boards
+        *   assignedBoards
 
-
-*   `gameupdate` listener
-    *   receives game metadata
-        *   gameStatus (one of: "lobby" or "boardSelection")
-        *   playerOrder (order of players for choosing boards)
-        *   turnToChoose (player whose turn it is to choose a board)
+*   `gameUpdate` listener
+    *   receives players and gameStatus ("join"/"lobby"/"boardSelection"/"game")
 
 
 
@@ -39,5 +43,16 @@ formerly **/game/setup**
 
 **/game/play**
 
-*   `joined` listener (when client subscribes to game SSE)
-    *   receives confirmation of connection
+*   `turnUpdate` listener
+    *   receives 
+        *   metadata - age, turn, etc.
+        *   currentHand - array of card IDs in hand
+        *   handInfo - canBuild flag, coinCost, and PurchaseOptions for each card in hand
+        *   stageInfo - Whether a player can build the next stage
+        *   isWaiting = false (reset isWaiting flag)
+
+*   `playerDataUpdate` listener
+    *   receives data for given player
+
+*   `allPlayerDataUpdate` listener
+    *   receives data for all other players besides given player
