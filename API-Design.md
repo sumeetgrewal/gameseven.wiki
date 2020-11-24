@@ -56,3 +56,10 @@
 
 *   `allPlayerDataUpdate` listener
     *   receives data for all other players besides given player
+
+*   `gameFeed` listener
+    *   received game feed data {player, type, message, card?}[]
+        *   turn data at end of each turn (card selected/discarded/staged)
+        *   military data at end of each age
+        *   payment data if you pay or receive coins
+
