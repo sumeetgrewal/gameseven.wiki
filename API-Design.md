@@ -4,7 +4,7 @@
 
 | Resource | GET | POST | PUT | DELETE |
 | --- | --- | --- | --- | --- |
-| `/game/connect` | subscribe to game SSE |   |   | exit game  |
+| `/game/connect` | subscribe to game SSE | restart game  |   | exit game  |
 | `/game/setup` |    | add player to game {username, password} | update player {status, board} |  |
 | `/game/play` |    | handle player card selection |   |   |
 | `/game/assets` | get boards and cards in play |   |   |   |
